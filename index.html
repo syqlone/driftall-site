@@ -816,7 +816,7 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
     status.textContent = '';
   });
 
-  async function unlock() {
+  async function unlock(code) {
     opening = true;
     previousFocus = document.activeElement;
     previousOverflow = document.body.style.overflow;
@@ -846,7 +846,8 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
     terminal.hidden = false;
     terminal.focus({preventScroll:true});
     terminal.scrollTop = 0;
-    const lyrics = document.querySelector('#dta-lyrics-data').textContent;
+    terminal.setAttribute('aria-label', code + ' — paroles');
+    const lyrics = document.querySelector(code === '534' ? '#dta-lyrics-534' : '#dta-lyrics-data').textContent;
     if (reduced.matches) {
       text.textContent = lyrics;
       return;
@@ -868,14 +869,14 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (!opening && input.value.trim() === 'P6000') unlock();
+    if (!opening && ['P6000','534'].includes(input.value.trim())) unlock(input.value.trim());
     else if (!opening) {
       input.setAttribute('aria-invalid','true');
       status.textContent = 'Access denied.';
     }
   });
   input.addEventListener('input', () => {
-    if (!opening && input.value === 'P6000') unlock();
+    if (!opening && ['P6000','534'].includes(input.value)) unlock(input.value);
   });
 
   function close() {
@@ -897,4 +898,48 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
     if (event.key === 'Escape') close();
   });
 })();
-</script></body></html>
+</script><script type="text/plain" id="dta-lyrics-534">Intifada dans le sang
+J’suis mort y a 534 ans
+Inti j’suis un de ces enfants
+Incompris j’baise les bien pensants
+
+Devine qui est-ce qui liquide stock
+Fuck les colons depuis Christophe
+L’or la coke et les cristaux Invisible dans l’oeil du cyclone
+
+Mira baby
+J’suis un inca baby
+J’suis un kichwa baby
+Mira baby
+J’suis un inca baby
+J’suis un kichwa baby
+
+Jeune mindalae plus jamais sur la paille
+J’viens d’un volcan
+On m’appelle flako ice
+Chez moi tu payes et ensuite on dit pay
+J’fume l’iceolator et ils disent achachay
+J’viens d’Abya Yala pas comme Trump
+J’cicatrise mais j’ai encore le seum
+Qui prétend trap sans prendre position
+On change les paramètres selon nos conditions
+
+Fuck Macron Netanyahu Noboa
+Chicha morada feuille de coca
+Le gouvernement dans tous ses états
+T’as volé mon or goute mon metal
+
+Chicha morada feuille de coca
+Fuck Macron Netanyahu Noboa
+Le gouvernement dans tous ses états
+T’as volé mon or goute mon metal
+
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe
+
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe
+Fuck les colons depuis Christophe</script></body></html>
