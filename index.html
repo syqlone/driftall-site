@@ -504,7 +504,7 @@ body.in-flight .dta-aurora .dta-aurora-texture{animation-play-state:paused}
 </style><style>.dta-release-list{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,5vh,52px);max-width:94vw}.dta-release-list .release-track{margin:0;grid-area:auto}#second-screen .release-upcoming{cursor:default;pointer-events:none}</style><style>#dta-534-sound{position:fixed;right:18px;bottom:18px;z-index:11001;background:#000;color:#86dd9d;border:1px solid #86dd9d;padding:10px 14px;cursor:pointer;font-size:12px}#dta-534-sound[hidden]{display:none}</style><style>
 #dta-cyclone-gate{margin:36px 0 64px;width:min(100%,240px)}#dta-cyclone-gate[hidden],#dta-cyclone-photo[hidden]{display:none}#dta-cyclone-gate input{width:100%;border:0;border-radius:0;background:#D94C2A;color:#242423;padding:12px;font-size:16px;text-align:center}#dta-cyclone-gate input::placeholder{color:#242423;opacity:1}#dta-cyclone-gate p{font-size:12px;color:#86dd9d}
 #dta-cyclone-photo{position:fixed;inset:0;z-index:12000;background:#000;display:grid;place-items:center;padding:24px;box-sizing:border-box}#dta-cyclone-photo img{display:block;max-width:100%;max-height:calc(100dvh - 48px);width:auto;height:auto;object-fit:contain}#dta-cyclone-photo button{position:absolute;right:16px;top:12px;background:#000;color:#BFBEC2;border:0;padding:10px;font-size:24px;cursor:pointer}
-</style></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+</style><style>#dta-terminal[data-release="534"] #dta-terminal-text{color:#D94C2A;text-shadow:0 0 6px #D94C2A30}</style></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
   <filter id="dta-liquid-waves" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
     <feTurbulence id="dta-wave-noise" type="fractalNoise" baseFrequency="0.0035 0.007" numOctaves="2" seed="8" result="waves"/>
     <feDisplacementMap in="SourceGraphic" in2="waves" scale="21" xChannelSelector="R" yChannelSelector="G"/>
@@ -890,6 +890,7 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
     terminal.focus({preventScroll:true});
     terminal.scrollTop = 0;
     terminal.setAttribute('aria-label', code + ' — paroles');
+    terminal.dataset.release = code;
     const lyrics = document.querySelector(code === '534' ? '#dta-lyrics-534' : '#dta-lyrics-data').textContent;
     if (reduced.matches) {
       text.textContent = lyrics;
