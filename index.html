@@ -501,7 +501,7 @@ body.in-flight .dta-aurora .dta-aurora-texture{animation-play-state:paused}
 
 #dta-terminal,#dta-terminal *,#dta-terminal *::before,#dta-terminal *::after{font-family:DTA-Backpacker,monospace!important;font-variation-settings:normal!important}
 #second-screen:has(#dta-destination:not([hidden])) .dta-password{display:none}
-</style></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+</style><style>.dta-release-list{display:flex;flex-direction:column;align-items:center;gap:clamp(24px,5vh,52px);max-width:94vw}.dta-release-list .release-track{margin:0;grid-area:auto}#second-screen .release-upcoming{cursor:default;pointer-events:none}</style></head><body><svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
   <filter id="dta-liquid-waves" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
     <feTurbulence id="dta-wave-noise" type="fractalNoise" baseFrequency="0.0035 0.007" numOctaves="2" seed="8" result="waves"/>
     <feDisplacementMap in="SourceGraphic" in2="waves" scale="21" xChannelSelector="R" yChannelSelector="G"/>
@@ -518,7 +518,7 @@ body.in-flight .dta-aurora .dta-aurora-texture{animation-play-state:paused}
 <section id="dta-destination" aria-label="Rubrique" hidden><button type="button" id="dta-direction-back"></button>
 <div class="release-feature" hidden>
 
-  <a class="release-track" href="https://linktr.ee/P6000" target="_blank" rel="noopener noreferrer">P6000 - Mehdi Black Wind x Dosei x Syqlone<br><time datetime="2026-11-27">27.11.2026</time></a>
+  <div class="dta-release-list"><a class="release-track" href="https://linktr.ee/P6000" target="_blank" rel="noopener noreferrer">P6000 - Mehdi Black Wind x Dosei x Syqlone<br><time datetime="2026-11-27">27.11.2026</time></a><p class="release-track release-upcoming">534 - Tekmé x Syqlone<br><time datetime="2026-12-11">11.12.26</time></p></div>
 </div>
 
   <div class="merch-display" hidden>
@@ -870,7 +870,7 @@ Ra7a hop à l'assayan, kafer b l'État-nation</script><script>(() => {
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!opening && ['P6000','534'].includes(input.value.trim())) unlock(input.value.trim());
-    else if (!opening) {
+    else if (!opening && input.value.trim().toLowerCase() !== 'district 12') {
       input.setAttribute('aria-invalid','true');
       status.textContent = 'Access denied.';
     }
@@ -942,4 +942,25 @@ Fuck les colons depuis Christophe
 Fuck les colons depuis Christophe
 Fuck les colons depuis Christophe
 Fuck les colons depuis Christophe
-Fuck les colons depuis Christophe</script></body></html>
+Fuck les colons depuis Christophe</script><style>
+#district-chat{position:fixed;inset:0;z-index:11000;background:#242423;color:#BFBEC2;padding:24px;display:flex;flex-direction:column;gap:14px;font-family:Zalando,Arial,sans-serif}#district-chat[hidden]{display:none}#district-chat header{display:flex;justify-content:space-between;align-items:center}#district-chat button{background:#D94C2A;color:#242423;border:0;padding:10px 14px;cursor:pointer}#district-chat input,#district-chat textarea{background:#181818;color:#BFBEC2;border:1px solid #666;padding:10px;font:inherit;width:100%;border-radius:0}#district-chat label{max-width:340px;font-size:13px}#district-messages{flex:1;overflow:auto;min-height:0;overflow-wrap:anywhere}#district-messages article{padding:12px 0;border-bottom:1px solid #444}#district-messages strong{color:#D94C2A}#district-messages p{white-space:pre-wrap;margin:6px 0}#district-chat form{display:flex;gap:10px}#district-chat textarea{resize:none;min-height:48px}#district-status{margin:0;min-height:20px;font-size:13px}#district-chat time{font-size:11px;margin-left:12px;color:#999}@media(max-width:540px){#district-chat{padding:16px;padding-bottom:max(16px,env(safe-area-inset-bottom))}#district-chat input,#district-chat textarea{font-size:16px}}
+</style>
+<section id="district-chat" hidden aria-label="District 12"><header><span>DISTRICT 12</span><button type="button" id="district-close" aria-label="Fermer le chat">×</button></header><label>Ton pseudo<input id="district-name" maxlength="24" autocomplete="nickname" placeholder="Pseudo"></label><div id="district-messages" role="log" aria-label="Messages"></div><p id="district-status" role="status"></p><form id="district-compose"><textarea id="district-text" maxlength="1000" rows="2" aria-label="Message" placeholder="Écris un message…" required></textarea><button type="submit">Envoyer</button></form></section>
+<script>
+(()=>{
+const gate=document.querySelector('.dta-password'),code=gate.querySelector('input'),panel=document.querySelector('#district-chat'),list=document.querySelector('#district-messages'),name=document.querySelector('#district-name'),msg=document.querySelector('#district-text'),status=document.querySelector('#district-status'),compose=document.querySelector('#district-compose');
+let token='',last=0,timer,busy=false,active=false,previousOverflow='',request;
+try{name.value=localStorage.getItem('dta-district-name')||'';}catch(e){}
+name.oninput=()=>{try{localStorage.setItem('dta-district-name',name.value);}catch(e){}};
+async function api(action,data,signal){const r=await fetch('chat.php?action='+action,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined,credentials:'same-origin',cache:'no-store',signal});let j;try{j=await r.json();}catch(e){throw Error('Ajoute aussi chat.php sur OVH pour activer le salon.');}if(!r.ok)throw Error(j.error||'Connexion impossible.');return j;}
+function append(messages){const follow=list.scrollHeight-list.clientHeight-list.scrollTop<80;for(const m of messages){if(m.id<=last)continue;const a=document.createElement('article'),n=document.createElement('strong'),t=document.createElement('time'),p=document.createElement('p');n.textContent=m.name;t.textContent=new Date(m.time).toLocaleString();p.textContent=m.text;a.append(n,t,p);list.append(a);last=m.id;}if(follow)list.scrollTop=list.scrollHeight;}
+async function poll(){if(!active)return;try{request=new AbortController();const j=await api('read&after='+last,null,request.signal);if(active){append(j.messages);status.textContent='';}}catch(e){if(active)status.textContent=e.message;}finally{if(active)timer=setTimeout(poll,2500);}}
+async function open(){if(busy||active)return;busy=true;const gateStatus=gate.querySelector('[role="status"]');gateStatus.textContent='Connexion…';try{const j=await api('join',{code:code.value.trim()});token=j.token;active=true;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';panel.hidden=false;document.querySelector('main').inert=true;gateStatus.textContent='';code.value='';last=0;list.replaceChildren();poll();name.value?msg.focus():name.focus();}catch(e){gateStatus.textContent=e.message;}finally{busy=false;}}
+gate.addEventListener('submit',e=>{if(code.value.trim().toLowerCase()==='district 12'){e.preventDefault();open();}},true);
+code.addEventListener('input',()=>{if(code.value.trim().toLowerCase()==='district 12')open();});
+function close(){active=false;clearTimeout(timer);request?.abort();panel.hidden=true;document.querySelector('main').inert=false;document.body.style.overflow=previousOverflow;code.focus();}
+document.querySelector('#district-close').onclick=close;panel.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+compose.onsubmit=async e=>{e.preventDefault();if(!name.value.trim()){status.textContent='Choisis ton pseudo.';name.focus();return;}const button=compose.querySelector('button');button.disabled=true;try{const j=await api('send',{token,name:name.value.trim(),text:msg.value});append(j.messages);msg.value='';status.textContent='';}catch(e){status.textContent=e.message;}finally{button.disabled=false;}};
+})();
+</script>
+</body></html>
